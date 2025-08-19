@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./login.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+    <div class="wallper">
+        <div class="form-wallper login-card">
+            <form id="loginForm">
+                <h2>Login</h2>
+
+                <!-- Username -->
+                <div class="input-group">
+                    <input type="text" id="username" required>
+                    <label for="username">Username</label>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group password-group">
+                    <input type="password" id="password" required>
+                    <label for="password">Password</label>
+                    <span class="toggle-pass" onclick="togglePassword()">
+                        <i data-lucide="eye"></i>
+                    </span>
+                </div>
+
+                <!-- Remember -->
+                <div class="remember">
+                    <label><input type="checkbox"> Remember me</label>
+                </div>
+
+                <!-- Button -->
+                <div class="button">
+                    <button type="submit">Login</button>
+                </div>
+
+                <!-- Signup -->
+                <div class="singUp">
+                    <p>Don’t have an account?
+                        <a class="a-Sing-up" href="./singin.html">Sign up</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // password ko‘rsatish/berkitish
+        function togglePassword() {
+            const pass = document.getElementById("password");
+            pass.type = pass.type === "password" ? "text" : "password";
+        }
+
+        // form login
+        const form = document.getElementById("loginForm");
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+            if (username && password) {
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("username", username);
+                window.location.href = "./index.html";
+            } else {
+                alert("Iltimos, barcha maydonlarni to‘ldiring!");
+            }
+        });
+    </script>
+</body>
+
+</html>
